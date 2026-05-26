@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mani Surya Baddam | Generative AI &amp; SAP Engineer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(173, 198, 255, 0.3);
+            transform: translateY(-4px);
+        }
+        .hero-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(173, 198, 255, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .glow-button {
+            position: relative;
+            overflow: hidden;
+        }
+        .glow-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(173, 198, 255, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .glow-button:hover::after {
+            opacity: 1;
+        }
+        .timeline-line {
+            background: linear-gradient(180deg, transparent 0%, #adc6ff 50%, transparent 100%);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s infinite ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#d4e4fa",
+                        "on-secondary-fixed": "#23005c",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-secondary-container": "#c4abff",
+                        "on-primary-fixed": "#001a42",
+                        "on-secondary": "#3c0091",
+                        "surface-container": "#122131",
+                        "surface-container-low": "#0d1c2d",
+                        "on-surface": "#d4e4fa",
+                        "primary": "#adc6ff",
+                        "surface-variant": "#273647",
+                        "surface-container-highest": "#273647",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "outline-variant": "#424754",
+                        "surface-container-high": "#1c2b3c",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#002e6a",
+                        "on-tertiary": "#283044",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004395",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#adc6ff",
+                        "surface-dim": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "outline": "#8c909f",
+                        "surface-container-lowest": "#010f1f",
+                        "on-error": "#690005",
+                        "surface": "#051424",
+                        "primary-fixed": "#d8e2ff",
+                        "on-primary-container": "#00285d",
+                        "inverse-primary": "#005ac2",
+                        "secondary": "#d0bcff",
+                        "inverse-on-surface": "#233143",
+                        "on-tertiary-container": "#22293d",
+                        "tertiary": "#bec6e0",
+                        "background": "#051424",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#131b2e",
+                        "secondary-container": "#571bc1",
+                        "tertiary-container": "#8990a8",
+                        "inverse-surface": "#d4e4fa",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-container": "#4d8eff",
+                        "on-surface-variant": "#c2c6d6",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "stack-md": "24px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Geist"],
+                        "code": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "display": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="selection:bg-primary/30">
+<!-- Navigation -->
+<nav class="sticky top-0 w-full z-50 bg-white/5 backdrop-blur-xl border-b border-white/10 shadow-[0_0_40px_rgba(173,198,255,0.15)]">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm font-bold tracking-tighter bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Aether Consulting
+            </div>
+<div class="hidden md:flex gap-8 items-center font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors duration-300" href="#about">Expertise</a>
+<a class="hover:text-primary transition-colors duration-300" href="#projects">Solutions</a>
+<a class="hover:text-primary transition-colors duration-300" href="#experience">Case Studies</a>
+<a class="hover:text-primary transition-colors duration-300" href="#skills">AI Lab</a>
+<a class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-bold Active: scale-95 transition-transform hover:bg-primary transition-colors" href="#contact">Hire Me</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-[921px] flex items-center pt-24 overflow-hidden hero-grid">
+<div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background z-0"></div>
+<div class="absolute top-1/4 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+<div class="absolute bottom-1/4 -left-24 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-8 space-y-8">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-primary/20 text-primary font-label-md text-label-md">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    Available for enterprise scaling
+                </div>
+<h1 class="font-display text-headline-lg-mobile md:text-display leading-tight">
+                    Mani Surya Baddam
+                </h1>
+<p class="font-headline-md text-headline-sm md:text-headline-md text-primary-fixed-dim max-w-2xl leading-relaxed">
+                    Generative AI Engineer | LangGraph | LangChain | SAP ABAP
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Building intelligent AI-powered enterprise solutions with LLMs, Agentic Workflows, and SAP Technologies.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<a class="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform" href="#projects">
+                        View Projects
+                    </a>
+<a class="px-8 py-4 rounded-xl glass-card font-bold text-on-surface hover:border-primary transition-all" href="#">
+                        Download Resume
+                    </a>
+<a class="flex items-center gap-2 font-bold text-primary group" href="#contact">
+                        Contact Me <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Tech Badges -->
+<div class="flex flex-wrap gap-3 pt-12">
+<div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 opacity-80">
+<span class="material-symbols-outlined text-sm">smart_toy</span> LangChain
+                    </div>
+<div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 opacity-80">
+<span class="material-symbols-outlined text-sm">account_tree</span> LangGraph
+                    </div>
+<div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 opacity-80">
+<span class="material-symbols-outlined text-sm">settings_suggest</span> SAP ABAP
+                    </div>
+<div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 opacity-80">
+<span class="material-symbols-outlined text-sm">memory</span> RAG Pipelines
+                    </div>
+</div>
+</div>
+<div class="lg:col-span-4 hidden lg:block">
+<div class="relative w-full aspect-square rounded-[40px] glass-card overflow-hidden group">
+<img alt="Mani Surya Baddam" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A high-tech digital portrait of a professional male engineer in a futuristic enterprise environment. The composition uses cool electric blue and deep indigo lighting, with holographic floating interfaces representing complex AI neural networks and SAP data structures surrounding the subject. The style is ultra-modern, clean, and professional, echoing the aesthetics of high-end software startups like Stripe or Vercel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMv6OigtIOinjMshP97u08lFw9t7PrWOYzyulocUXzg4ZzFg3Jfu6HWOnNgdx7J-RBW9VsAACrVr6WVh-wgXsMY_nkhVQ27EbyrFsCpM6eLqufp87Mjkkag3YlECme6ARIUJuI-xxklmvGbge79sYvouO4T8hDFFKltKl_xDOuh4grPmdun1fFVC2CfSY8fvnZruEE7JARnMpzsSmwRYrHwueVAoGaPRHxcb3Dk3tmK1W2CAMqFneba6D64zz4O5yf0QLJ2wpLKpw3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- About Section -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Precision in Enterprise Intelligence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    With over 1.6 years of specialized experience at the intersection of Generative AI and SAP ecosystem, I architect systems that don't just process data—they reason with it. My focus is on deploying Agentic Workflows that bridge the gap between legacy enterprise systems and cutting-edge LLMs.
+                </p>
+<div class="grid grid-cols-2 gap-4 pt-6">
+<div class="glass-card p-6 rounded-2xl">
+<div class="text-primary font-display text-headline-md mb-1">1.6+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Years Experience</div>
+</div>
+<div class="glass-card p-6 rounded-2xl">
+<div class="text-secondary font-display text-headline-md mb-1">12+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">AI Automations</div>
+</div>
+<div class="glass-card p-6 rounded-2xl">
+<div class="text-secondary font-display text-headline-md mb-1">05+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Enterprise Integrations</div>
+</div>
+<div class="glass-card p-6 rounded-2xl">
+<div class="text-primary font-display text-headline-md mb-1">04+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Global Certs</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="glass-card rounded-[32px] overflow-hidden p-2">
+<img alt="Enterprise Tech" class="rounded-[24px] w-full aspect-video object-cover" data-alt="A sophisticated close-up of high-tech server hardware with glowing blue and violet optical fibers. The lighting is low-key, emphasizing the intricate textures of circuit boards and data pathways. The image conveys a sense of immense processing power and enterprise-grade reliability, using a futuristic color palette of deep navies and neon cyan accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJROlaLGavcCJ4w3yEpDY0DC3n8sAWRJQQs4yfn7LCJUkfffJC_Oj_f-V_IxSzOg5WqWlJNubBrLqNrtu355r9VS7LQppof3ANzcHxQxZmlV3Y0ZT0YAGeb3R5u56MwjTKb0CJJicMObGLcgpH3lLljigMbbsD0bLerV3G-iFtvIk_BYioY6WQ9a_LNUd_b36IK_r4rQ2RG6W4yqqC4pyljBxS6z9GIPgwtgrhDtKnaQqhfKMH414diqa06DHqy4rT3WvM0KbfA-eP"/>
+</div>
+<!-- Floating Element -->
+<div class="absolute -bottom-8 -right-8 glass-card p-6 rounded-2xl shadow-2xl max-w-xs animate-bounce" style="animation-duration: 6s">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">verified</span>
+<span class="font-bold text-on-surface">SAP Certified</span>
+</div>
+<p class="text-xs text-on-surface-variant">ABAP Cloud Development Associate</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-stack-lg bg-surface-container-low/50" id="skills">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-md text-headline-md">Technical Arsenals</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Specialized skill set bridging the gap between traditional enterprise logic and modern cognitive computing.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- GenAI -->
+<div class="glass-card p-8 rounded-3xl space-y-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Generative AI</h3>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">LangChain &amp; LangGraph</span><span>95%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-primary w-[95%]"></div></div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">RAG &amp; Agentic AI</span><span>90%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-primary w-[90%]"></div></div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">LLM Orchestration</span><span>85%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-primary w-[85%]"></div></div>
+</div>
+</div>
+</div>
+<!-- Programming -->
+<div class="glass-card p-8 rounded-3xl space-y-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Programming</h3>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">Python</span><span>90%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-secondary w-[90%]"></div></div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">SAP ABAP</span><span>85%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-secondary w-[85%]"></div></div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">SQL &amp; Data Modeling</span><span>80%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-secondary w-[80%]"></div></div>
+</div>
+</div>
+</div>
+<!-- Tools & API -->
+<div class="glass-card p-8 rounded-3xl space-y-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Tools &amp; APIs</h3>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">ServiceNow APIs</span><span>85%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-tertiary w-[85%]"></div></div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">Git / CI-CD</span><span>90%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-tertiary w-[90%]"></div></div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">SAP Cloud Platform</span><span>75%</span></div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-tertiary w-[75%]"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="experience">
+<div class="flex flex-col md:flex-row gap-16">
+<div class="md:w-1/3">
+<div class="sticky top-32 space-y-4">
+<h2 class="font-headline-md text-headline-md">Professional Evolution</h2>
+<p class="text-on-surface-variant">A timeline of impact at leading global technology services firms.</p>
+</div>
+</div>
+<div class="md:w-2/3 relative">
+<div class="absolute left-0 top-0 bottom-0 w-px timeline-line"></div>
+<!-- LTIMindtree -->
+<div class="pl-12 pb-16 relative">
+<div class="absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#adc6ff]"></div>
+<div class="space-y-6">
+<div>
+<span class="text-primary font-label-md text-label-md bg-primary/10 px-3 py-1 rounded-full mb-4 inline-block uppercase tracking-wider">Aug 2022 — Present</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">LTIMindtree (LTM)</h3>
+<p class="text-primary-fixed-dim font-bold">Consultant (SAP ABAP / GenAI)</p>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="glass-card p-6 rounded-2xl flex gap-4">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">SDLC Automation</h4>
+<p class="text-sm text-on-surface-variant">Spearheaded GenAI-driven automation workflows, reducing documentation and testing time by 40% using Claude and GPT-4 via LangChain.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex gap-4">
+<span class="material-symbols-outlined text-primary">rebase_edit</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Agentic Workflows</h4>
+<p class="text-sm text-on-surface-variant">Developed sophisticated LangGraph agents for intelligent ticket triaging and automated code reviews within the SAP ecosystem.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex gap-4">
+<span class="material-symbols-outlined text-primary">data_object</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">SAP Core Development</h4>
+<p class="text-sm text-on-surface-variant">Managed complex ABAP report developments and critical debugging for Fortune 500 clients, ensuring 99.9% system uptime.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-stack-lg bg-surface-container-lowest" id="projects">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md">Selected Projects</h2>
+<p class="text-on-surface-variant">Innovative solutions deployed at scale.</p>
+</div>
+<button class="hidden md:block px-6 py-2 glass-card rounded-full text-sm font-bold">View Github Archive</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Project 1 -->
+<div class="group relative glass-card rounded-3xl overflow-hidden">
+<div class="aspect-video w-full overflow-hidden">
+<img alt="Incident Owner Suggestion" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60 group-hover:opacity-100" data-alt="A futuristic UI dashboard showing a graph network connecting different nodes representing software incidents. The visualization uses glowing lines and data clusters in a dark-mode environment, with a sophisticated blue and violet color scheme. It represents an AI-driven decision-making system with clean typography and high-fidelity data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcDncPwT3j7VRVseAAi4VCPtFB272jPVje_nlkNo9-Jl9M_Pqc_sm7CUQtaDfJKNvoLxPcLUnbuzd0RpjUP00qnueBEYB4moIn8VAvvLp3qHT5OZPmPpC7R4S5GziL8FMTBdfH0Ix0r7v-WHmxLRm65ku8xY5m5AzIoKkJNoAUhD3SKVvJbhKu_IB1ujHjpfdBGxsAvaMzdSgePJ4QQUzNm2gJ_pfyNjHSuhYUSw0S13Yxhgou5WcZZTUMwEdLOUyQWxJnSpgxMQMb"/>
+</div>
+<div class="p-8 space-y-4">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-bold">LangGraph</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-bold">ServiceNow</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-bold">SQLite</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Intelligent Incident Owner Suggestion</h3>
+<p class="text-on-surface-variant text-sm">An AI agent built with LangGraph that analyzes incident history and context to suggest the most appropriate technical owner, integrating directly with ServiceNow APIs.</p>
+<a class="inline-flex items-center gap-2 text-primary font-bold group/link" href="#">Case Study <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">open_in_new</span></a>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative glass-card rounded-3xl overflow-hidden">
+<div class="aspect-video w-full overflow-hidden">
+<img alt="SDLC Automation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60 group-hover:opacity-100" data-alt="A clean, minimalist software development workflow visualization. Floating code blocks and automated checkmarks represent AI-driven quality assurance and documentation. The aesthetic is inspired by Vercel and Linear, featuring a dark interface, subtle shadows, and a palette of charcoal, white, and electric blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW-LE6b3W7qTJVsp9l03NaMYNuYzAm9ITJLXGuZsxpiTM8o-jsjIWQyBmjczGnX6o9BqJB1YKJIXNPUfICZFPfF5M5zqHuHWjzbTxnvu_vr4u8KZtwn8kTY9hDVb-ej8bxFkF_yCtQ9TFxrSTz3myFN1EM9aq-4Ea2VDuMw7NN70m4AVInr4o3PNAraTfn4Ziw66RwOljAQra3-ShJZrR5m9YwAbYpea0Lxfg0RlZ-ryZKKEAonhkutIWXUnCrniZUV3JJ9f1inmEC"/>
+</div>
+<div class="p-8 space-y-4">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded text-xs font-bold">LangChain</span>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded text-xs font-bold">Claude 3.5</span>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded text-xs font-bold">Python</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Enterprise SDLC Automation Engine</h3>
+<p class="text-on-surface-variant text-sm">Comprehensive pipeline using LLMs to automate technical specification generation, code drafting from natural language, and unit test creation for SAP components.</p>
+<a class="inline-flex items-center gap-2 text-secondary font-bold group/link" href="#">Case Study <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">open_in_new</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Certifications Section -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-md text-headline-md mb-12 text-center">Global Recognitions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="glass-card p-8 rounded-2xl flex items-center gap-6 group">
+<div class="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl">workspace_premium</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm">SAP Certified Associate</h3>
+<p class="text-on-surface-variant italic">Back-End Developer - ABAP Cloud</p>
+<p class="text-sm mt-2 text-primary font-bold">SAP Global Certification</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl flex items-center gap-6 group">
+<div class="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0 group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary text-4xl">school</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm">Data Science Certification</h3>
+<p class="text-on-surface-variant italic">Comprehensive Data Engineering &amp; ML</p>
+<p class="text-sm mt-2 text-secondary font-bold">NASSCOM - FutureSkills Prime</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="contact">
+<div class="glass-card p-8 md:p-16 rounded-[40px] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl">alternate_email</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div class="space-y-8">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg">Let's build the future together.</h2>
+<p class="text-body-lg text-on-surface-variant">Looking for a technical consultant to bridge your enterprise systems with Generative AI? I'm available for strategic projects and technical collaborations.</p>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined">mail</span></div>
+<span class="text-on-surface">manisurya.b@example.com</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary"><span class="material-symbols-outlined">call</span></div>
+<span class="text-on-surface">+91 XXXX XXX XXX</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary"><span class="material-symbols-outlined">location_on</span></div>
+<span class="text-on-surface">Hyderabad, India</span>
+</div>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-label-md text-on-surface-variant">Your Name</label>
+<input class="w-full bg-surface-container-lowest border-white/10 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-all text-on-surface" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-label-md text-on-surface-variant">Email Address</label>
+<input class="w-full bg-surface-container-lowest border-white/10 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-all text-on-surface" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-label-md text-on-surface-variant">Message</label>
+<textarea class="w-full bg-surface-container-lowest border-white/10 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-all text-on-surface" rows="4"></textarea>
+</div>
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary font-bold hover:scale-[1.02] transition-transform">
+                        Send Message
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-white/5 w-full py-stack-lg mt-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto items-center">
+<div class="space-y-2">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">Aether Consulting</div>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Mani Surya Baddam. Built for the next era of enterprise AI.</p>
+</div>
+<div class="flex justify-start md:justify-end gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 Hover: translate-y-[-2px] transition-transform" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 Hover: translate-y-[-2px] transition-transform" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 Hover: translate-y-[-2px] transition-transform" href="#">Medium</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 Hover: translate-y-[-2px] transition-transform" href="#">Dribbble</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal effect for cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(card);
+        });
+
+        // Parallax effect for hero grid
+        window.addEventListener('scroll', () => {
+            const grid = document.querySelector('.hero-grid');
+            const scrolled = window.pageYOffset;
+            grid.style.backgroundPosition = `0px ${scrolled * 0.5}px`;
+        });
+    </script>
+</body></html>
