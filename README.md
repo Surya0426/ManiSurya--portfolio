@@ -10,3 +10,4 @@ Personal portfolio website for **Mani Surya Baddam**, Generative AI & SAP Engine
 
 ## Local Preview
 Open `index.html` in your browser — no server required.
+# ManiSurya--portfolio
